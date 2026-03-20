@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú de Bebidas - Newrest Confluent</title>
+    <style>
+        :root {
+            --newrest-brown: #a15e14; 
+            --newrest-gray: #706f6f;
+            --bg-gray: #f4f4f4;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+        }
+
+        header {
+            background-color: white;
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 5px solid var(--newrest-brown);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--newrest-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .header-subtitle {
+            color: var(--newrest-brown);
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 5px 0 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        #searchInput:focus {
+            border-color: var(--newrest-brown);
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 70vh;
+        }
+
+        .item {
+            background-color: white;
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--newrest-brown);
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-name {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #222;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .price-base {
+            font-size: 0.9rem;
+            color: var(--newrest-gray);
+            margin-left: 4px;
+        }
+
+        .price-final {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--newrest-brown);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.85rem;
+            color: var(--newrest-gray);
+            background: white;
+            margin-top: 20px;
+            line-height: 1.5;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Newrest Confluent</h1>
+    <div class="header-subtitle">Bebidas</div>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar bebida o producto...">
+    </div>
+</header>
+
+<div class="container" id="menu-container">
+    <!-- Los productos se cargan mediante JavaScript -->
+</div>
+
+<footer>
+    ©2026 Newrest Confluent, precio final se muestra con el impuesto al valor agregado IVA, dudas y/o sugerencias 6098-4515
+</footer>
+
+<script>
+    const data = [
+        ["AGUA H2O LIMA 600ML", "₡1,061.95", "₡1,200.00"],
+        ["AGUA H2O TORONJA 600ML", "₡1,061.95", "₡1,200.00"],
+        ["JUGO DE MANZANA 100% 250ML", "₡584.07", "₡660.00"],
+        ["JUGO DE NARANJA 100% 250 ML", "₡584.07", "₡660.00"],
+        ["ROMPOPE 250 ML", "₡929.20", "₡1,050.00"],
+        ["JUGO DE NARANJA 12 OZ", "₡929.20", "₡1,050.00"],
+        ["AGUA DE PIPA 12 OZ", "₡929.20", "₡1,050.00"],
+        ["PEPSI 600ML", "₡796.46", "₡900.00"],
+        ["JET BEBIDA ENERGIZANTE 600ML", "₡1,150.45", "₡1,300.01"],
+        ["ALOE LIGTH 500ML", "₡1,548.67", "₡1,750.00"],
+        ["ALOE 500ML", "₡1,393.81", "₡1,575.01"],
+        ["MAXX ENERGY 350ML", "₡1,194.69", "₡1,350.00"],
+        ["TOPPING COCO 150G", "₡911.51", "₡1,030.01"],
+        ["TROPICAL MANGO 350ML", "₡584.07", "₡660.00"],
+        ["JUGO NARANJA PP 250ML", "₡500.00", "₡565.00"],
+        ["LECHE HOMOGENIZADA 250ML", "₡464.60", "₡525.00"],
+        ["LECHE DESCREMADA 250ML", "₡464.60", "₡525.00"],
+        ["TE BLANCO TROPICAL 500ML", "₡884.96", "₡1,000.00"],
+        ["TE LIMON TROPICAL 500ML", "₡884.96", "₡1,000.00"],
+        ["TROPICAL CERO KIWI 500ML", "₡884.96", "₡1,000.00"],
+        ["TROPICAL TE MELOCOTON CERO 500ML", "₡884.96", "₡1,000.00"],
+        ["TROPICAL TE VERDE 500ML", "₡884.96", "₡1,000.00"],
+        ["POWERADE PONCHE FRUTAS 600ML", "₡973.45", "₡1,100.00"],
+        ["POWERADE GRAPE ZERO 600ML", "₡973.45", "₡1,100.00"],
+        ["POWERADE MIXED BERRY ZERO 600ML", "₡973.45", "₡1,100.00"],
+        ["EVERVESS 600ML", "₡884.96", "₡1,000.00"],
+        ["JUGO NARANJA PP 500ml", "₡796.46", "₡900.00"],
+        ["LECHE PROTEINA CHOCOLATE 250ML", "₡973.45", "₡1,100.00"],
+        ["LECHE PROTEINA FRESA 250ML", "₡973.45", "₡1,100.00"],
+        ["COCA COLA ZERO 600 ML", "₡884.96", "₡1,000.00"],
+        ["FANTA KOLITA 600 ML", "₡884.96", "₡1,000.00"],
+        ["FANTA NARANJA 600 ML", "₡884.96", "₡1,000.00"],
+        ["FANTA UVA 600 ML", "₡884.96", "₡1,000.00"],
+        ["FRESCA 600 ML", "₡884.96", "₡1,000.00"],
+        ["GINGER ALE 600 ML", "₡884.96", "₡1,000.00"],
+        ["FURY ENERGY 500ML", "₡884.96", "₡1,000.00"],
+        ["YOGURT DELIGURT ARANDANO 200ML", "₡619.47", "₡700.00"],
+        ["YOGURT DELIGURT FRESA 200ML", "₡619.47", "₡700.00"],
+        ["YOGURT DELIGURT FRUTAS 200ML", "₡619.47", "₡700.00"],
+        ["LECHE CON AVENA 250ML", "₡486.73", "₡550.00"],
+        ["TOPPING ARROZ 150ML", "₡884.96", "₡1,000.00"],
+        ["TOPPING DE ARÁNDANO 150G", "₡884.96", "₡1,000.00"],
+        ["TOPPING GRANOLA 150G", "₡884.96", "₡1,000.00"],
+        ["POWERADE AVALANCHA 600ML", "₡973.45", "₡1,100.00"],
+        ["MONSTER ORIGINAL 473ML", "₡1,535.40", "₡1,735.00"],
+        ["FRESCOLECHE CHOCOLATE 250ML", "₡486.73", "₡550.00"],
+        ["FRESCOLECHE FRESA 250ML", "₡486.73", "₡550.00"],
+        ["FRESCOLECHE VAINILLA 250ML", "₡486.73", "₡550.00"],
+        ["LATTE CAPPUCCINO 250ML", "₡1,141.59", "₡1,290.00"],
+        ["LATTE MOCHA 250ML", "₡1,141.59", "₡1,290.00"],
+        ["LATTE VAINILLA 250ML", "₡1,141.59", "₡1,290.00"],
+        ["COCA COLA 355ML", "₡619.47", "₡700.00"],
+        ["FANTA KOLITA 355ML", "₡619.47", "₡700.00"],
+        ["FANTA NARANJA 355ML", "₡619.47", "₡700.00"],
+        ["FANTA UVA 355ML", "₡619.47", "₡700.00"],
+        ["FRESCA 355ML", "₡619.47", "₡700.00"],
+        ["GINGER ALE 355ML", "₡619.47", "₡700.00"],
+        ["COCA COLA LATA 354ML", "₡606.19", "₡684.99"],
+        ["COCA COLA ZERO LATA 354ML", "₡606.19", "₡685.00"],
+        ["COCA COLA MINI 237ML", "₡420.35", "₡475.00"],
+        ["COCA COLA ZERO MINI 237ML", "₡420.35", "₡475.00"],
+        ["COCA ZERO 355ML", "₡619.47", "₡700.00"],
+        ["COCA COLA 600ML", "₡884.95", "₡999.99"],
+        ["VALLE MANGO Y FRESA 300ML", "₡486.73", "₡550.00"],
+        ["VALLE MANZANA 330ML", "₡486.73", "₡550.00"],
+        ["HI-C FRUTAS 250ML", "₡500.00", "₡565.00"],
+        ["HI-C MANZANA 250ML", "₡500.00", "₡565.00"],
+        ["HI-C MELOCOTON 250ML", "₡500.00", "₡565.00"],
+        ["HI-C PERA 250 ML", "₡500.00", "₡565.00"],
+        ["HI-C UVA 250 ML", "₡500.00", "₡565.00"],
+        ["HI-C TE LIMON 330 ML", "₡685.00", "₡774.05"],
+        ["AGUA CRISTAL 600ML", "₡619.47", "₡700.00"],
+        ["AGUA CRISTAL 355ML", "₡442.48", "₡500.00"],
+        ["CAFE PEQUEÑO", "₡743.36", "₡840.00"],
+        ["CAFE GRANDE", "₡1,486.73", "₡1,680.00"],
+        ["TROPICAL FRUTAS 350ML", "₡584.07", "₡660.00"],
+        ["CAFE FRÍO MOCHA", "₡1,061.95", "₡1,200.00"],
+        ["CAFE FRIO VAINILLA", "₡1,061.95", "₡1,200.00"],
+        ["CAFE FRIO CAPUCCINO", "₡1,061.95", "₡1,200.00"],
+        ["SPARKLING", "₡796.40", "₡899.93"],
+        ["JUGO 100% NARANJA 1L", "₡1,415.92", "₡1,599.99"]
+    ];
+
+    const container = document.getElementById('menu-container');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderMenu(filter = "") {
+        container.innerHTML = "";
+        const filteredData = data.filter(item => 
+            item[0].toLowerCase().includes(filter.toLowerCase())
+        );
+
+        if (filteredData.length === 0) {
+            container.innerHTML = '<div class="no-results">No se encontraron productos...</div>';
+            return;
+        }
+
+        filteredData.forEach(item => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'item';
+            itemDiv.innerHTML = `
+                <div class="item-name">${item[0]}</div>
+                <div class="price-row">
+                    <div>
+                        <span class="price-label">Sin IVA:</span>
+                        <span class="price-base">${item[1]}</span>
+                    </div>
+                    <div class="price-final">${item[2]}</div>
+                </div>
+            `;
+            container.appendChild(itemDiv);
+        });
+    }
+
+    searchInput.addEventListener('input', (e) => {
+        renderMenu(e.target.value);
+    });
+
+    renderMenu();
+</script>
+
+</body>
+</html>
